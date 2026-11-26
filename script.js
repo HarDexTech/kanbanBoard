@@ -286,6 +286,10 @@ function renderAllTasks() {
         new Set(arr).size === arr.length;
         notificationFuncSecondary('Duplicate IDs found in tasks'); // Show notification if duplicate IDs are found
     };
+
+    document.querySelectorAll('.task').forEach((item) => {
+        item.addEventListener('mousedown', handleMouseDown);
+    });
 }
 renderAllTasks(); //render tasks on page load
 
@@ -668,3 +672,45 @@ document.querySelector('.addBtnPlus').addEventListener('click', () => {
 });
 cancelModalBtn.addEventListener('click', closeModalFunc);
 createTask.addEventListener('click', validateAndRenderTaskFunc);
+
+////// move tasks by dragging
+const boardStatuses = ['toDo', 'inProgress', 'done'];
+let draggedTaskId = null;
+let draggedFrom = null;
+
+// return the board status of the section containing element, or null if it is not a board section
+function getTaskStatus(element) {
+    const section = element.closest('section');
+    const status = section && section.classList[0];
+    return boardStatuses.includes(status) ? status : null;
+}
+
+function handleMouseDown(e) {
+    draggedTaskId = null;
+    draggedFrom = null;
+
+    // buttons inside a task (menu, edit, delete, move) must not start a drag
+    if (e.target.closest('button')) return;
+
+    const task = e.target.closest('.task');
+    if (!task) return;
+
+    draggedTaskId = task.getAttribute('id');
+    draggedFrom = getTaskStatus(task);
+}
+
+function handleMouseUp(e) {
+    if (!draggedTaskId || !draggedFrom) return;
+
+    const taskId = draggedTaskId;
+    const from = draggedFrom;
+    draggedTaskId = null;
+    draggedFrom = null;
+
+    const newStatus = getTaskStatus(e.target);
+    if (!newStatus || newStatus === from) return;
+
+    moveTask(taskId, newStatus);
+}
+
+document.addEventListener('mouseup', handleMouseUp);

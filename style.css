@@ -280,12 +280,12 @@ select:focus {
 .confirmDelete {
     width: calc((100% / 2)-50px) !important;
 }
-.confirmDelete:hover{
+.confirmDelete:hover {
     color: var(--danger);
     border: 2px solid var(--danger);
     transform: scale(1.03);
 }
-.cancelDelete:hover{
+.cancelDelete:hover {
     border: 2px solid var(--primary);
     transform: scale(1.03);
     color: var(--primary);
@@ -330,6 +330,10 @@ select:focus {
     letter-spacing: 0.5px;
     margin: 5px 0;
     position: relative;
+    -webkit-user-select: none; /* Safari */
+    -ms-user-select: none; /* IE 10 and IE 11 */
+    user-select: none; /* Standard syntax */
+    cursor: pointer;
 }
 .taskMenu {
     position: absolute;
